@@ -1,0 +1,35 @@
+{
+  "name": "week10-task-board",
+  "private": true,
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "prisma:validate": "prisma validate",
+    "prisma:generate": "prisma generate",
+    "db:setup": "docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d taskboard -f /db/migrations/001_create_users.sql -f /db/migrations/002_create_projects.sql -f /db/migrations/003_create_tasks.sql -f /db/migrations/004_add_due_date.sql -f /db/seed.sql",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.10",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prisma": "6.19.3",
+    "typescript": "5.6.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0",
+      "effect": "3.22.1"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskdb
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: taskboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/db:ro
+
+volumes:
+  pgdata:
